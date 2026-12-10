@@ -1,0 +1,79 @@
+.join { background: #faf1e4; padding: 56px 0; }
+.join__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 880px;
+}
+
+/* ---------- text ---------- */
+.join__text h2 { font-size: 26px; line-height: 1.4; max-width: 330px; margin-bottom: 10px; }
+.join__text p { font-size: 11px; color: var(--muted); max-width: 270px; }
+
+/* ---------- card ---------- */
+.join__card {
+  background: var(--cream-2);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(92, 26, 48, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.join__card h3 { font-size: 16px; }
+.join__lead { font-size: 10px; color: var(--muted); margin-top: -8px; }
+
+.join__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-size: 9px; font-weight: 600; color: var(--ink); }
+
+.field input,
+.field select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 10px;
+  color: var(--ink);
+  background: #f6ecde;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.field input::placeholder { color: #b39ea2; }
+.field input:hover,
+.field select:hover { background: #f3e6d4; }
+.field input:focus,
+.field select:focus {
+  background: #fff;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px rgba(244, 194, 207, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ---------- submit ---------- */
+.join__submit { margin-top: 4px; padding: 11px; min-height: 40px; }
+.join__submit:disabled { opacity: 0.85; cursor: progress; }
+.join__submit.is-sent { background: #cfeedd; color: #1e6b45; }
+.join__note { font-size: 8px; color: var(--muted); text-align: center; }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(74, 22, 39, 0.25);
+  border-top-color: var(--wine-800);
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 860px) {
+  .join__inner { grid-template-columns: 1fr; }
+  .join__text h2 { font-size: 22px; }
+}
+@media (max-width: 480px) {
+  .join__grid { grid-template-columns: 1fr; }
+}
